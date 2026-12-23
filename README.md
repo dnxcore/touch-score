@@ -6,6 +6,8 @@ Hear which kind of Stellar action comes next, replay any step by keyboard, and c
 
 **Live page:** <https://dnxcore.github.io/touch-score/> (nothing to install)
 
+**Demo video:** [docs/touch-score-demo.mp4](docs/touch-score-demo.mp4) (1:55, the same as the player at the top)
+
 Touch Score plays a sequence of real Stellar Testnet operations as rhythms: each action type has its own pattern of short and long pulses, the same step is always named in plain text, and every step links to its operation and transaction.
 
 ![Lesson 2 in Touch Score: two account data steps and a contract call, with the third step selected and its record shown](docs/screenshot.png)
