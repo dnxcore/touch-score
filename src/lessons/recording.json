@@ -104,5 +104,16 @@
         ]
       }
     ]
+  },
+  "events": {
+    "6cdc1b5e17d63d7bf0bec62af94e3486c06ba4f2ea97420dfa3f126ff8d0ca63": {
+      "readAt": "2026-12-23T21:15:09.584Z",
+      "events": [
+        {
+          "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+          "name": "transfer"
+        }
+      ]
+    }
   }
 }

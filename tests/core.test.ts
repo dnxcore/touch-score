@@ -8,6 +8,7 @@ import { parseQuery, QueryError, runQuery } from '../src/core/lookup.ts';
 import { ledgerOfOperation, parseOperation } from '../src/core/records.ts';
 import { FALLBACK_RHYTHM, rhythmFor, schedule, soundKey, SUPPORTED_TYPES } from '../src/core/rhythm.ts';
 import project from '../src/lessons/project.json' with { type: 'json' };
+import recording from '../src/lessons/recording.json' with { type: 'json' };
 import rpcCall from './fixtures/rpc-contract-call.json' with { type: 'json' };
 import { fakeHorizon, projectLesson } from './support.ts';
 
@@ -75,6 +76,14 @@ describe('contract calls', () => {
     const gone = await readEvents('a'.repeat(64), { fetchImpl: async () => Response.json({ result: { status: 'NOT_FOUND' } }) });
     const down = await readEvents('a'.repeat(64), { fetchImpl: async () => Promise.reject(new TypeError('offline')) });
     expect([gone.status, down.status]).toEqual(['expired', 'unavailable']);
+  });
+});
+
+describe('saved events', () => {
+  it('match what RPC returned for the contract-call lesson', async () => {
+    const hash = projectLesson(1).steps[2]!.transactionHash;
+    const reading = await readEvents(hash, { fetchImpl: async () => Response.json(rpcCall) });
+    expect(reading.status === 'read' && reading.events).toEqual(recording.events[hash as keyof typeof recording.events].events);
   });
 });
 

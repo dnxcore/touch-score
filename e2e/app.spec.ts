@@ -14,6 +14,8 @@ interface Network {
   /** Paths containing this text wait until `release` is called. */
   hold(text: string): () => void;
   offline: boolean;
+  /** What Stellar RPC answers. */
+  rpc: any;
 }
 
 interface Heard {
@@ -40,6 +42,7 @@ const test = base.extend<{ network: Network; problems: string[] }>({
       const network: Network = {
         responses: structuredClone(horizonData),
         offline: false,
+        rpc: rpcData,
         hold(text) {
           let release = () => {};
           held = { text, wait: new Promise<void>((resolve) => (release = resolve)) };
@@ -60,7 +63,7 @@ const test = base.extend<{ network: Network; problems: string[] }>({
         });
       });
       await page.route('https://soroban-testnet.stellar.org/**', (route) =>
-        route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(rpcData) }),
+        route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(network.rpc) }),
       );
       await page.addInitScript(() => {
         const heard: unknown[] = [];
@@ -210,6 +213,37 @@ test('a contract call names its function and event', async ({ page }) => {
   await page.getByRole('button', { name: 'Find the change' }).click();
   await expect(page.locator('#detail')).toContainText('Contract call: transfer');
   await expect(page.getByTestId('events')).toHaveText('transfer');
+});
+
+const expired = { jsonrpc: '2.0', id: 1, result: { status: 'NOT_FOUND' } };
+
+test('once RPC drops the transaction, the saved event is shown and labelled as a copy', async ({ page, network }) => {
+  network.rpc = expired;
+  await page.goto('/#/lesson/contract-call');
+  await page.getByRole('button', { name: 'Find the change' }).click();
+  const events = page.getByTestId('events');
+  await expect(events).toContainText('transfer (saved copy from 2026-12-23');
+  await expect(events).toContainText('not read just now. Stellar RPC no longer holds this transaction');
+  await expect(events).toHaveAttribute('data-source', 'saved');
+});
+
+test('the recording carries the saved event', async ({ page, network }) => {
+  network.offline = true;
+  await page.goto('/#/lesson/contract-call');
+  await page.getByRole('button', { name: 'Find the change' }).click();
+  await page.getByRole('button', { name: 'Open the dated recording' }).click();
+  await page.getByRole('button', { name: 'Find the change' }).click();
+  await expect(page.getByTestId('events')).toContainText('It is part of the recording.');
+});
+
+test('a call with no saved copy still says its events are gone', async ({ page, network }) => {
+  network.rpc = expired;
+  const step = project.lessons[0].steps[0];
+  const call = network.responses[`/transactions/${project.lessons[1].steps[2].transactionHash}/operations?order=asc&limit=101`]._embedded.records[0];
+  const record = network.responses[`/transactions/${step.transactionHash}/operations?order=asc&limit=101`]._embedded.records[0];
+  Object.assign(record, { type: call.type, function: call.function, parameters: call.parameters });
+  await page.goto(`/#/look/${step.transactionHash}`);
+  await expect(page.getByTestId('events')).toHaveText('No longer available: Stellar RPC keeps about a week of transactions.');
 });
 
 test('listen and answer hides the names until the answer is checked', async ({ page }) => {

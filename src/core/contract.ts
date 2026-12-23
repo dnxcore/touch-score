@@ -48,6 +48,12 @@ export interface ContractEvent {
   name: string | null;
 }
 
+/** Events copied while RPC still held the transaction. Never presented as a live read. */
+export interface SavedEvents {
+  readAt: string;
+  events: ContractEvent[];
+}
+
 export type EventReading =
   | { status: 'read'; events: ContractEvent[] }
   /** RPC keeps only about a week of transactions. */

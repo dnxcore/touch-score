@@ -24,7 +24,7 @@ import {
   type Transaction,
   type xdr,
 } from '@stellar/stellar-sdk';
-import { RPC_URL } from '../src/core/contract.ts';
+import { readEvents, RPC_URL, type SavedEvents } from '../src/core/contract.ts';
 import { createHorizon, HORIZON_URL } from '../src/core/horizon.ts';
 import { verifyLesson, type AuthoredStep, type ProjectLesson } from '../src/core/lesson.ts';
 import type { OperationRecord } from '../src/core/records.ts';
@@ -152,10 +152,16 @@ async function main(): Promise<void> {
     for (const step of steps) console.log(`  ${step.type.padEnd(22)} ${step.transactionHash}`);
   }
 
+  // RPC drops transactions after about a week, so keep a dated copy of the events.
+  const events: Record<string, SavedEvents> = {};
+  const reading = await readEvents(call.transactionHash);
+  if (reading.status !== 'read') throw new Error(`Could not read the contract events (${reading.status}).`);
+  events[call.transactionHash] = { readAt: new Date().toISOString(), events: reading.events };
+
   const now = new Date().toISOString();
   mkdirSync(new URL('.', LESSON_FILE), { recursive: true });
   writeFileSync(LESSON_FILE, `${JSON.stringify({ authoredAt: now, sourceAccount: key.publicKey(), lessons }, null, 2)}\n`);
-  writeFileSync(RECORDING_FILE, `${JSON.stringify({ recordedAt: now, lessons: recorded }, null, 2)}\n`);
+  writeFileSync(RECORDING_FILE, `${JSON.stringify({ recordedAt: now, lessons: recorded, events }, null, 2)}\n`);
 }
 
 await main();

@@ -1,6 +1,6 @@
 /** The selected step: what it is, how it sounds, and where to check it. */
 
-import { decodeContractCall, type EventReading } from '../core/contract.ts';
+import { decodeContractCall, type ContractEvent, type EventReading, type SavedEvents } from '../core/contract.ts';
 import { describeOperation, shortKey } from '../core/describe.ts';
 import { ledgerOfOperation, type OperationRecord } from '../core/records.ts';
 import { rhythmFor } from '../core/rhythm.ts';
@@ -16,6 +16,7 @@ export interface DetailInput {
   /** For example "Read from Testnet Horizon at …" or "From the recording made …". */
   provenance: string;
   readEvents(hash: string): Promise<EventReading | { status: 'recording' }>;
+  savedEvents(hash: string): SavedEvents | null;
   onAdd(record: OperationRecord): void;
 }
 
@@ -23,12 +24,31 @@ function row(term: string, ...value: (Node | string)[]): HTMLElement[] {
   return [h('dt', {}, term), h('dd', {}, ...value)];
 }
 
-function eventText(reading: EventReading | { status: 'recording' }): string {
-  if (reading.status === 'recording') return 'Not part of the recording.';
-  if (reading.status === 'expired') return 'No longer available: Stellar RPC keeps about a week of transactions.';
-  if (reading.status === 'unavailable') return 'Could not be read from Stellar RPC.';
-  if (reading.events.length === 0) return 'This transaction emitted no contract events.';
-  return reading.events.map((event) => event.name ?? 'unnamed event').join(', ');
+type Reading = EventReading | { status: 'recording' };
+
+function names(events: ContractEvent[]): string {
+  if (events.length === 0) return 'This transaction emitted no contract events.';
+  return events.map((event) => event.name ?? 'unnamed event').join(', ');
+}
+
+/** Why the saved copy is being shown instead of a live read. */
+const SAVED_BECAUSE: Record<Exclude<Reading['status'], 'read'>, string> = {
+  expired: 'Stellar RPC no longer holds this transaction: it keeps about a week.',
+  unavailable: 'Stellar RPC could not be reached.',
+  recording: 'It is part of the recording.',
+};
+
+function showEvents(target: HTMLElement, reading: Reading, saved: SavedEvents | null): void {
+  if (reading.status === 'read') {
+    target.textContent = names(reading.events);
+  } else if (saved) {
+    target.dataset.source = 'saved';
+    target.textContent = `${names(saved.events)} (saved copy from ${utc(saved.readAt)}, not read just now. ${SAVED_BECAUSE[reading.status]})`;
+  } else if (reading.status === 'expired') {
+    target.textContent = 'No longer available: Stellar RPC keeps about a week of transactions.';
+  } else {
+    target.textContent = reading.status === 'recording' ? 'Not part of the recording.' : 'Could not be read from Stellar RPC.';
+  }
 }
 
 function contractRows(input: DetailInput): HTMLElement[] {
@@ -43,7 +63,7 @@ function contractRows(input: DetailInput): HTMLElement[] {
 
   const events = h('span', { 'data-testid': 'events' }, 'Reading from Stellar RPC…');
   void input.readEvents(record.transactionHash).then((reading) => {
-    events.textContent = eventText(reading);
+    showEvents(events, reading, input.savedEvents(record.transactionHash));
   });
   rows.push(...row('Events', events));
 

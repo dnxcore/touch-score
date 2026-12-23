@@ -11,7 +11,7 @@ import { parseQuery, QueryError, runQuery, type Query } from '../core/lookup.ts'
 import { createPlayer, type Playback, type PlayerState } from '../core/player.ts';
 import type { OperationRecord } from '../core/records.ts';
 import { rhythmFor, rhythmWords, schedule, soundKey, SUPPORTED_TYPES, FALLBACK_RHYTHM } from '../core/rhythm.ts';
-import { RECORDED_AT, recordedSteps, SHIPPED_LESSONS } from '../lessons/index.ts';
+import { RECORDED_AT, recordedSteps, savedEvents, SHIPPED_LESSONS } from '../lessons/index.ts';
 import { createBuilder } from './builder.ts';
 import { renderDetail } from './detail.ts';
 import { byId, h, isAvailable, rhythmMark, setAvailable, utc } from './dom.ts';
@@ -439,6 +439,7 @@ export function startApp(): void {
           }
           return reading;
         },
+        savedEvents,
         onAdd: (added) => builder.add([added]),
       }),
     );

@@ -106,7 +106,7 @@ npx playwright install chromium
 npm run check
 ```
 
-That runs the type check, 45 unit tests, the build and 16 browser tests (including automated accessibility scans in light and dark). The tests replay responses recorded from Testnet, so they need no network.
+That runs the type check, 46 unit tests, the build and 19 browser tests (including automated accessibility scans in light and dark). The tests replay responses recorded from Testnet, so they need no network.
 
 ## Related work and evidence
 
@@ -124,7 +124,7 @@ That is why the sound never stands alone here. Whether it helps anyone learn is 
 
 - Not tried with blind learners, and not an accessibility certification. Screen reader behaviour has not been checked with VoiceOver, NVDA or JAWS.
 - Testnet only. A [Testnet reset](https://developers.stellar.org/docs/networks) erases the lesson records; `npm run author-lesson -- --force` writes new ones.
-- Stellar RPC keeps about a week of transactions, so contract **events** on older calls show as no longer available. The call, function name and balance changes still come from Horizon.
+- Stellar RPC keeps about a week of transactions. For Lesson 2's contract call the app then shows the **event** copy saved on 23 December, outlined and labelled as not read just now. For other older calls, events show as no longer available. The call, function name and balance changes still come from Horizon.
 - A lookup shows at most 20 account operations or 30 ledger operations, and only successful ones. Contract addresses (`C…`) cannot be looked up.
 - 13 types have their own rhythm; learning them takes practice.
 - A shared lesson's title and choice of steps are its author's. The app checks that the records exist and match, not that the lesson is accurate.

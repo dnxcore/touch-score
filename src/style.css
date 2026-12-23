@@ -322,6 +322,14 @@ dd {
   overflow-wrap: anywhere;
 }
 
+/* A saved copy must not look like a live read. */
+[data-source='saved'] {
+  display: inline-block;
+  border: 2px dashed var(--warn);
+  border-radius: 0.5rem;
+  padding: 0.1rem 0.5rem;
+}
+
 @media (max-width: 34rem) {
   dl {
     grid-template-columns: 1fr;
