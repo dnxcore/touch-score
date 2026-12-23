@@ -1,0 +1,36 @@
+{
+  "name": "touch-score",
+  "version": "1.0.0",
+  "description": "Hear which kind of Stellar action comes next, replay any step by keyboard, and check its record.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:browser",
+    "verify": "node scripts/verify-lesson.ts",
+    "author-lesson": "node scripts/author-lesson.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

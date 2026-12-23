@@ -1,0 +1,14 @@
+{
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "status": "SUCCESS",
+  "events": {
+   "contractEventsXdr": [
+    [
+     "AAAAAAAAAAHXkotywnA8z+r365/0701QSlWouXn8m0UOoshCtNHOYQAAAAEAAAAAAAAABAAAAA8AAAAIdHJhbnNmZXIAAAASAAAAAAAAAAC2xQBibzPvQ/Y4JZ8e/wz6QFK5IjZJK0Myu9X45omcAwAAABIAAAAAAAAAALbFAGJvM+9D9jglnx7/DPpAUrkiNkkrQzK71fjmiZwDAAAADgAAAAZuYXRpdmUAAAAAAAoAAAAAAAAAAAAAAAAAAAAB"
+    ]
+   ]
+  }
+ }
+}

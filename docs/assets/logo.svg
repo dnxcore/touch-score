@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-label="Touch Score">
+  <rect width="480" height="480" rx="96" fill="#3b32c4"/>
+  <!-- short, short, long: two steps alike, then the pulse that changes -->
+  <circle cx="108" cy="240" r="40" fill="#fff"/>
+  <circle cx="208" cy="240" r="40" fill="#fff"/>
+  <rect x="268" y="200" width="160" height="80" rx="40" fill="#ffc266"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "title": "Public example: ledger 6389048",
+  "steps": [
+    {
+      "operationId": "27440752212578305",
+      "transactionHash": "df183592c268db77e00ebc557b0465b3c5b5b17adae8f33582e56242a00b9630",
+      "type": "create_account"
+    },
+    {
+      "operationId": "27440752212582401",
+      "transactionHash": "3dfc67fb7f6b7ffd0d013231d6581d2ff7c58343a03cfa197b1f7d3550ef05bb",
+      "type": "create_account"
+    },
+    {
+      "operationId": "27440752212586497",
+      "transactionHash": "15548b19ef5dabe89f2be09b70ef58b7d9d84708fc6cf7acc334c8a3b3d5b8ce",
+      "type": "manage_data"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "authoredAt": "2026-12-23T20:17:52.797Z",
+  "sourceAccount": "GC3MKADCN4Z66Q7WHASZ6HX7BT5EAUVZEI3ESK2DGK55L6HGRGOAGR5A",
+  "lessons": [
+    {
+      "id": "first-change",
+      "title": "Lesson 1: two alike, then a change",
+      "steps": [
+        {
+          "operationId": "27516476781006849",
+          "transactionHash": "03c2227bd6ee3938f084bbc403144dd3fe10e2680db5df45dd27b93d7dc8a3f5",
+          "type": "manage_data",
+          "ledger": 6406679,
+          "sequence": "27516472486002689"
+        },
+        {
+          "operationId": "27516481076019201",
+          "transactionHash": "56db2397b8a227cb2a97874bc880c7ce0601d1e5f1a66abcd93109790ce88168",
+          "type": "manage_data",
+          "ledger": 6406680,
+          "sequence": "27516472486002690"
+        },
+        {
+          "operationId": "27516485370908673",
+          "transactionHash": "4ebc56ca38ce49f4b31296685389610f0ef8b80bd170ca306d97a50c65b0ea86",
+          "type": "bump_sequence",
+          "ledger": 6406681,
+          "sequence": "27516472486002691"
+        }
+      ]
+    },
+    {
+      "id": "contract-call",
+      "title": "Lesson 2: a contract call arrives",
+      "steps": [
+        {
+          "operationId": "27516476781006849",
+          "transactionHash": "03c2227bd6ee3938f084bbc403144dd3fe10e2680db5df45dd27b93d7dc8a3f5",
+          "type": "manage_data",
+          "ledger": 6406679,
+          "sequence": "27516472486002689"
+        },
+        {
+          "operationId": "27516481076019201",
+          "transactionHash": "56db2397b8a227cb2a97874bc880c7ce0601d1e5f1a66abcd93109790ce88168",
+          "type": "manage_data",
+          "ledger": 6406680,
+          "sequence": "27516472486002690"
+        },
+        {
+          "operationId": "27516489665982465",
+          "transactionHash": "6cdc1b5e17d63d7bf0bec62af94e3486c06ba4f2ea97420dfa3f126ff8d0ca63",
+          "type": "invoke_host_function",
+          "ledger": 6406682,
+          "sequence": "27516472486003691"
+        }
+      ]
+    }
+  ]
+}

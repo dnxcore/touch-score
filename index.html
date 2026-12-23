@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Hear which kind of Stellar action comes next, replay any step by keyboard, and check its record on Testnet." />
+    <title>Touch Score: hear Stellar Testnet actions as rhythms</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='3' cy='8' r='2' fill='%234f46e5'/%3E%3Crect x='7' y='6' width='8' height='4' rx='2' fill='%234f46e5'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#player">Skip to the player</a>
+    <header>
+      <h1>Touch Score</h1>
+      <p class="tagline">Hear which kind of Stellar action comes next. Replay any step by keyboard. Check its record.</p>
+      <p class="badge">Stellar Testnet only · read-only · no wallet, no account, no sign-in</p>
+    </header>
+
+    <nav aria-label="What to play">
+      <a href="#/lesson/first-change">Lesson 1</a>
+      <a href="#/lesson/contract-call">Lesson 2: contract call</a>
+      <a href="#/lesson/public-example">Public example</a>
+      <a href="#/look">Look up your own</a>
+    </nav>
+
+    <main id="player" tabindex="-1">
+      <h2 id="source-heading" tabindex="-1"></h2>
+      <p id="source-origin"></p>
+
+      <form id="lookup" hidden>
+        <label for="query">Transaction hash, account (G…), ledger number or operation ID</label>
+        <div class="row">
+          <input id="query" type="text" autocomplete="off" spellcheck="false" required />
+          <button type="submit">Read</button>
+        </div>
+        <p id="query-error" role="alert"></p>
+      </form>
+
+      <p id="source-note"></p>
+      <div id="source-status" class="status" hidden></div>
+
+      <div id="stage">
+        <div class="controls" role="group" aria-label="Playback">
+          <button type="button" id="play">Play</button>
+          <button type="button" id="pause">Pause</button>
+          <button type="button" id="replay">Replay step</button>
+          <button type="button" id="previous">Previous</button>
+          <button type="button" id="next">Next</button>
+          <button type="button" id="change">Find the change</button>
+          <button type="button" id="quiz">Listen and answer</button>
+          <button type="button" id="add-all">Add all to my lesson</button>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="mute" /> Mute</label>
+          <label><input type="checkbox" id="speak" checked /> Announce each step</label>
+          <label for="speed">Speed
+            <select id="speed">
+              <option value="0.7">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">Fast</option>
+            </select>
+          </label>
+        </div>
+        <p class="keys">
+          Keys while you are in the player: <kbd>P</kbd> play or pause, <kbd>R</kbd> replay, <kbd>N</kbd> next,
+          <kbd>B</kbd> back, <kbd>C</kbd> find the change, <kbd>M</kbd> mute, <kbd>↑</kbd><kbd>↓</kbd> move between steps.
+        </p>
+        <ol id="steps" aria-label="Steps"></ol>
+        <section id="challenge" aria-label="Listen and answer"></section>
+        <section id="detail" aria-label="Selected step"></section>
+      </div>
+    </main>
+
+    <section id="builder" aria-labelledby="builder-heading" hidden></section>
+
+    <section class="practice" aria-labelledby="practice-heading">
+      <details>
+        <summary><h2 id="practice-heading">Practice the rhythms</h2></summary>
+        <p>A type is told apart by the number and length of its pulses. Pitch differs too, but you never need it.</p>
+        <ul id="practice-list"></ul>
+      </details>
+    </section>
+
+    <footer>
+      <p>
+        A learning aid, not an accessibility certification, and not yet tried with blind learners. It never signs or sends
+        anything, and never shows memos or account data values.
+      </p>
+    </footer>
+
+    <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
